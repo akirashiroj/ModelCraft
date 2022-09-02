@@ -1,0 +1,8 @@
+AGENTS.md
+__pycache__
+*.py[cod]
+AGENTS.md
+.venv
+.pytest_cache
+AGENTS.md
+*.log
