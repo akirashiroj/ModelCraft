@@ -8,6 +8,7 @@ from typing import Sequence
 
 from . import VERSION
 from . import storage
+from .formatting import format_task_line
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -55,14 +56,7 @@ def _handle_list() -> int:
         print("No tasks yet.")
         return 0
     for task in tasks:
-        status = "x" if task.done else " "
-        extras: list[str] = []
-        if task.tag:
-            extras.append(f"#{task.tag}")
-        if task.due:
-            extras.append(f"due {task.due}")
-        tail = f" ({', '.join(extras)})" if extras else ""
-        print(f"[{status}] {task.identifier}. {task.title}{tail}")
+        print(format_task_line(task))
     return 0
 
 
