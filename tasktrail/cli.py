@@ -9,6 +9,7 @@ from typing import Sequence
 from . import VERSION
 from . import storage
 from .formatting import format_task_line
+from .completion import complete_by_id
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -30,6 +31,9 @@ def build_parser() -> argparse.ArgumentParser:
     add_parser.add_argument("--due", help="Optional due date (YYYY-MM-DD)", default=None)
 
     subparsers.add_parser("list", help="List current tasks")
+
+    complete_parser = subparsers.add_parser("done", help="Mark a task as done")
+    complete_parser.add_argument("identifier", help="Identifier of the task to complete")
 
     return parser
 
@@ -73,6 +77,12 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "list":
         return _handle_list()
+
+    if args.command == "done":
+        if not complete_by_id(args.identifier):
+            print(f"No task with id {args.identifier} found.")
+            return 1
+        return 0
 
     parser.print_help()
     return 0
